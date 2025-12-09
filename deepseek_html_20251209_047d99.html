@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mateus Soares - Engenheiro Civil em São Sebastião do Paraíso</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variáveis CSS - Paleta de cores oficial */
+        :root {
+            --azul-principal: #0B3C5D;
+            --verde-engenharia: #1F7A63;
+            --cinza-texto: #4F5D73;
+            --branco-fundo: #F8F9FA;
+            --laranja-cta: #F28C28;
+            --branco: #FFFFFF;
+            --sombra: rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Reset e configurações gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--cinza-texto);
+            background-color: var(--branco-fundo);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: var(--azul-principal);
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        /* Botões */
+        .btn {
+            display: inline-block;
+            background-color: var(--laranja-cta);
+            color: var(--branco);
+            padding: 14px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px var(--sombra);
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: #e07d1f;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 10px var(--sombra);
+        }
+        
+        .btn-large {
+            font-size: 1.1rem;
+            padding: 16px 40px;
+        }
+        
+        /* Cabeçalho */
+        header {
+            background-color: var(--branco);
+            box-shadow: 0 2px 10px var(--sombra);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--azul-principal);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--verde-engenharia);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--cinza-texto);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--verde-engenharia);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--azul-principal);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background-color: var(--azul-principal);
+            color: var(--branco);
+            padding: 150px 0 100px;
+            margin-top: 70px;
+        }
+        
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 30px;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            color: var(--branco);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Seção de Serviços */
+        .services {
+            background-color: var(--branco);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--verde-engenharia);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: var(--branco-fundo);
+            border-radius: 10px;
+            padding: 30px 25px;
+            box-shadow: 0 5px 15px var(--sombra);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--verde-engenharia);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Seção Sobre */
+        .about-container {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .about-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px var(--sombra);
+        }
+        
+        .about-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-content h2 {
+            font-size: 2.2rem;
+        }
+        
+        /* Seção Diferenciais */
+        .differentials {
+            background-color: var(--branco);
+        }
+        
+        .differentials-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .differential-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: var(--branco-fundo);
+            box-shadow: 0 3px 10px var(--sombra);
+        }
+        
+        .differential-icon {
+            color: var(--verde-engenharia);
+            font-size: 1.5rem;
+            margin-right: 15px;
+            margin-top: 3px;
+        }
+        
+        /* Seção Localização */
+        .location {
+            text-align: center;
+        }
+        
+        .location-icon {
+            font-size: 3rem;
+            color: var(--verde-engenharia);
+            margin-bottom: 20px;
+        }
+        
+        .location h2 {
+            font-size: 2.2rem;
+        }
+        
+        /* Seção Final */
+        .final-cta {
+            background-color: var(--azul-principal);
+            color: var(--branco);
+            text-align: center;
+        }
+        
+        .final-cta h2 {
+            color: var(--branco);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .final-cta p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* Rodapé */
+        footer {
+            background-color: var(--azul-principal);
+            color: var(--branco);
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--branco);
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo span {
+            color: var(--verde-engenharia);
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Botão flutuante do WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: var(--branco);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            transform: scale(1.1);
+        }
+        
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero-container, .about-container {
+                flex-direction: column;
+            }
+            
+            .hero-content, .about-content {
+                padding-right: 0;
+                margin-bottom: 40px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            nav {
+                width: 100%;
+                margin-top: 15px;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 15px;
+                right: 20px;
+            }
+            
+            .hero {
+                padding: 120px 0 60px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .btn-large {
+                padding: 14px 30px;
+                font-size: 1rem;
+            }
+            
+            .service-card {
+                padding: 20px 15px;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">Mateus <span>Soares</span></a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#diferenciais">Diferenciais</a></li>
+                    <li><a href="#localizacao">Localização</a></li>
+                    <li><a href="#contato" class="btn">Orçamento</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1>Engenheiro Civil em São Sebastião do Paraíso e Região</h1>
+                <p>Soluções integradas em engenharia com foco em precisão, eficiência e sustentabilidade, garantindo redução de custos e compatibilização entre todas as etapas do projeto.</p>
+                <a href="https://wa.me/5535998932660" class="btn btn-large" target="_blank">Solicitar Orçamento pelo WhatsApp</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Engenharia Civil - Projetos e Construção">
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section class="services" id="servicos">
+        <div class="container">
+            <h2 class="section-title">✅ Meus Serviços</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Projeto Estrutural</h3>
+                    <p>Cálculo e dimensionamento estrutural para edificações residenciais, comerciais e industriais.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Projeto Elétrico</h3>
+                    <p>Instalações elétricas prediais e industriais, respeitando as normas técnicas vigentes.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-faucet"></i>
+                    </div>
+                    <h3>Projeto Hidrossanitário</h3>
+                    <p>Sistemas de água fria, água quente, esgoto sanitário e águas pluviais.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <h3>Instalações Industriais</h3>
+                    <p>Projetos para instalações industriais com foco em eficiência e segurança.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3>Projeto Arquitetônico para Aprovação</h3>
+                    <p>Documentação para aprovação na prefeitura e obtenção de alvará de obra.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Avaliação de Valor de Mercado</h3>
+                    <p>Avaliação técnica de valor de mercado de imóveis urbanos.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-ruler-combined"></i>
+                    </div>
+                    <h3>Locação de Obra com Topografia</h3>
+                    <p>Locação de obra com equipamentos de topografia de última geração.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tractor"></i>
+                    </div>
+                    <h3>Sulcamento de Café</h3>
+                    <p>Projetos para sulcamento de café com trator com piloto automático.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section class="about" id="sobre">
+        <div class="container about-container">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Engenheiro Civil Profissional">
+            </div>
+            <div class="about-content">
+                <h2>👷 Sobre o Engenheiro</h2>
+                <p>Engenheiro civil atuante em São Sebastião do Paraíso e região, com atuação em projetos residenciais, comerciais e industriais. Desenvolvo projeto estrutural, projeto elétrico, projeto hidrossanitário, projetos de instalações industriais, projeto arquitetônico para fins de aprovação legal, além de avaliação de valor de mercado de imóvel urbano, locação de obras com tecnologia de ponta em topografia e projetos para sulcamento de café com trator equipado com piloto automático.</p>
+                <p>O trabalho é conduzido com responsabilidade técnica, organização, clareza nas informações e foco na qualidade das soluções entregues, sempre buscando atender às necessidades específicas de cada demanda.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diferenciais -->
+    <section class="differentials" id="diferenciais">
+        <div class="container">
+            <h2 class="section-title">✅ Por que Contratar?</h2>
+            <div class="differentials-list">
+                <div class="differential-item">
+                    <div class="differential-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <h3>Atendimento direto com profissional técnico</h3>
+                        <p>Responsável e conhecedor da área, garantindo comunicação clara e soluções adequadas.</p>
+                    </div>
+                </div>
+                
+                <div class="differential-item">
+                    <div class="differential-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <h3>Projetos conforme normas técnicas</h3>
+                        <p>Desenvolvidos conforme as normas técnicas vigentes, assegurando qualidade e segurança.</p>
+                    </div>
+                </div>
+                
+                <div class="differential-item">
+                    <div class="differential-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <h3>Soluções integradas em engenharia</h3>
+                        <p>Foco em precisão, eficiência e sustentabilidade em todas as etapas do projeto.</p>
+                    </div>
+                </div>
+                
+                <div class="differential-item">
+                    <div class="differential-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <h3>Integração entre etapas</h3>
+                        <p>Planejamento, execução e manutenção alinhados para otimização do processo construtivo.</p>
+                    </div>
+                </div>
+                
+                <div class="differential-item">
+                    <div class="differential-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <h3>Redução de retrabalhos</h3>
+                        <p>Por meio da compatibilização técnica dos sistemas, evitando conflitos e retrabalhos.</p>
+                    </div>
+                </div>
+                
+                <div class="differential-item">
+                    <div class="differential-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <h3>Otimização de processos</h3>
+                        <p>Metodologia orientada à otimização de processos e gestão integrada das informações.</p>
+                    </div>
+                </div>
+                
+                <div class="differential-item">
+                    <div class="differential-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <h3>Compromisso com qualidade e inovação</h3>
+                        <p>Compromisso com a qualidade técnica, inovação e boas práticas da engenharia.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Localização -->
+    <section class="location" id="localizacao">
+        <div class="container">
+            <div class="location-icon">
+                <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <h2 class="section-title">📍 Atendimento em:</h2>
+            <p style="font-size: 1.4rem; font-weight: 500; color: var(--verde-engenharia);">São Sebastião do Paraíso – MG e região</p>
+            <p style="max-width: 600px; margin: 20px auto;">Atendimento presencial em toda a região, com suporte remoto para clientes de outras localidades.</p>
+        </div>
+    </section>
+
+    <!-- Chamada Final -->
+    <section class="final-cta" id="contato">
+        <div class="container">
+            <h2>Solicite Seu Orçamento Agora</h2>
+            <p>Um projeto bem desenvolvido contribui para mais segurança, melhor organização das etapas e melhor aproveitamento dos recursos da obra. Clique no botão abaixo e fale diretamente comigo para analisar sua necessidade.</p>
+            <a href="https://wa.me/5535998932660" class="btn btn-large" target="_blank">Falar com Engenheiro no WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">Mateus <span>Soares</span></div>
+            <p style="max-width: 600px; margin: 0 auto 20px; opacity: 0.9;">Engenheiro Civil - Soluções integradas em engenharia com foco em precisão, eficiência e sustentabilidade.</p>
+            <p style="margin-bottom: 20px;">
+                <a href="https://wa.me/5535998932660" class="btn" target="_blank" style="margin: 5px;">Solicitar Orçamento</a>
+                <a href="tel:+5535998932660" class="btn" style="background-color: var(--verde-engenharia); margin: 5px;">Ligar Agora</a>
+            </p>
+            <div class="copyright">
+                &copy; <span id="currentYear"></span> Mateus Soares Engenheiro Civil. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão flutuante do WhatsApp -->
+    <a href="https://wa.me/5535998932660" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Menu responsivo
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            
+            // Alterar ícone do botão
+            const icon = mobileMenuBtn.querySelector('i');
+            if (mainNav.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Fechar menu ao clicar em um link
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+        
+        // Atualizar ano no rodapé
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        
+        // Animar elementos ao rolar
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Aplicar animação aos elementos
+        const animateElements = document.querySelectorAll('.service-card, .differential-item');
+        animateElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
